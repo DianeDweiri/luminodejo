@@ -1,0 +1,55 @@
+export const contact = {
+  email: "luminodejo@gmail.com",
+  instagram: "https://www.instagram.com/luminodejo",
+  linkedin: "https://www.linkedin.com/in/luminodejo-%E2%80%8C-674132399",
+  phone: "+962 360 0650",
+  whatsapp: "",
+};
+
+export type LinkItem = { label: string; text: string; href: string };
+
+export const groups: {
+  title: { en: string; ar: string };
+  sub: { en: string; ar: string };
+  links: LinkItem[];
+}[] = [
+  {
+    title: { en: "Luminode", ar: "لومينود" },
+    sub: { en: "The platform and the crew", ar: "المنصة والفريق" },
+    links: [
+      { label: "Website", text: "luminodejo.com", href: "https://luminodejo.com/" },
+      { label: "Luminode Labs", text: "luminodelabs.space", href: "https://luminodelabs.space/en" },
+      { label: "Instagram", text: "@luminodejo", href: "https://www.instagram.com/luminodejo" },
+      { label: "LinkedIn", text: "Luminode", href: contact.linkedin },
+      { label: "Email", text: "luminodejo@gmail.com", href: "mailto:luminodejo@gmail.com" },
+      { label: "Phone", text: "+962 360 0650", href: "tel:+9623600650" },
+    ],
+  },
+  {
+    title: { en: "Diane Dweiri", ar: "ديان الدويري" },
+    sub: { en: "Founder, AI and web", ar: "المؤسِّسة، الذكاء الاصطناعي والويب" },
+    links: [
+      { label: "Portfolio", text: "Diane Dweiri", href: "https://diane-prot-wcfm3wz45-dianedweiris-projects.vercel.app/" },
+      { label: "LinkedIn", text: "Diane Dweiri", href: "https://www.linkedin.com/in/diane-dweiri-36a9a028b/" },
+      { label: "GitHub", text: "@DianeDweiri", href: "https://github.com/DianeDweiri" },
+      { label: "Instagram", text: "@dianedweiri", href: "https://instagram.com/dianedweiri" },
+      { label: "Email", text: "Dweiridiane@gmail.com", href: "mailto:Dweiridiane@gmail.com" },
+    ],
+  },
+  {
+    title: { en: "Layan Alabbadi", ar: "ليان العبادي" },
+    sub: { en: "Founder, plans and software", ar: "مؤسِّسة، الخطط والبرمجيات" },
+    links: [
+      { label: "LinkedIn", text: "Layan Alabbadi", href: "https://www.linkedin.com/in/layan-alabbadi-4982b8389/" },
+    ],
+  },
+];
+
+export const luminode = {
+  website: "https://luminodejo.com/",
+  labs: "https://luminodelabs.space/en",
+  instagram: "https://www.instagram.com/luminodejo",
+  linkedin: "https://www.linkedin.com/in/luminodejo-%E2%80%8C-674132399",
+  email: "luminodejo@gmail.com",
+  phone: "+962 360 0650",
+};

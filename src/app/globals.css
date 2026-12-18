@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fff6cc;
+  --panel: #f3e8ff;
+  --brand: #682860;
+  --sun: #ffd23f;
+  --text: #2a0a33;
+  --line: #2a0a33;
+  --font-head: var(--font-bangers);
+  --font-sticky: var(--font-marker);
+  --font-text: var(--font-poppins);
+}
+
+.dark {
+  --bg: #2e0a38;
+  --panel: #4a1259;
+  --brand: #c77ddb;
+  --text: #fff6cc;
+  --line: #14041a;
+}
+
+[dir="rtl"] {
+  --font-head: var(--font-lalezar);
+  --font-sticky: var(--font-lalezar);
+  --font-text: var(--font-cairo);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-brand: var(--brand);
+  --color-sun: var(--sun);
+  --color-text: var(--text);
+  --color-line: var(--line);
+  --color-ink: #2a0a33;
+  --font-display: var(--font-head);
+  --font-sticker: var(--font-sticky);
+  --font-body: var(--font-text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--brand) 22%, transparent) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  color: var(--text);
+  font-family: var(--font-text), sans-serif;
+}
+
+@layer components {
+  .panel {
+    background: var(--panel);
+    border: 4px solid var(--line);
+    box-shadow: 8px 8px 0 var(--line);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sun);
+    color: #2a0a33;
+    border: 3px solid var(--line);
+    box-shadow: 4px 4px 0 var(--line);
+    padding: 0.5rem 0.9rem;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .sunburst {
+    background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--brand) 25%, transparent) 0 8deg, transparent 8deg 18deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@layer components {
+  .halftone {
+    background-image: radial-gradient(color-mix(in srgb, var(--brand) 45%, transparent) 2px, transparent 2px);
+    background-size: 16px 16px;
+  }
+}
+
+@keyframes lum-marquee {
+  to { transform: translateX(-50%); }
+}
+.lum-marquee { animation: lum-marquee 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .lum-marquee { animation: none; }
+}
+
+/* ---- cards pop in on scroll, lift on hover ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .lum-reveal { opacity: 0; }
+  .lum-reveal.lum-in {
+    opacity: 1;
+    animation: lum-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes lum-pop {
+    from { opacity: 0; translate: 0 56px; scale: 0.92; rotate: -4deg; }
+  }
+
+  article.panel:not(:has(form)),
+  figure.panel {
+    transition: translate 0.25s ease, rotate 0.25s ease;
+  }
+  article.panel:not(:has(form)):hover,
+  figure.panel:hover {
+    translate: 0 -6px;
+    rotate: 0deg;
+  }
+}
+
+/* room for the page panel, and clean jumps to sections */
+section[id] { scroll-margin-top: 5rem; }
+body { padding-bottom: 5.5rem; }
+
+/* ---- join page: sticker bursts and marquee bulbs ---- */
+.lum-burst {
+  clip-path: polygon(50% 0%, 61% 15%, 79% 9%, 79% 27%, 97% 33%, 85% 48%, 97% 63%, 79% 71%, 79% 90%, 61% 85%, 50% 100%, 39% 85%, 21% 90%, 21% 71%, 3% 63%, 15% 48%, 3% 33%, 21% 27%, 21% 9%, 39% 15%);
+}
+.lum-bulbs {
+  height: 14px;
+  background: radial-gradient(circle, #fff6cc 34%, #ffd23f 38%, #ffd23f 52%, transparent 56%) 0 50% / 28px 14px repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lum-bulbs { animation: lum-blink 1.6s steps(1) infinite; }
+  .lum-bulbs-b { animation-delay: 0.8s; }
+  .lum-float { animation: lum-float 4.5s ease-in-out infinite; }
+  @keyframes lum-blink { 50% { opacity: 0.4; } }
+  @keyframes lum-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 }
