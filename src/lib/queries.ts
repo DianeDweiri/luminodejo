@@ -166,36 +166,6 @@ export async function clearFailedLogins(subject: string) {
   await sql()`delete from login_attempts where subject = ${subject}`;
 }
 
-/* ---------------- admins and login throttle ---------------- */
-
-export async function adminExists(email: string) {
-  const r = await sql()`select 1 from admins where email = ${email} limit 1`;
-  return r.length > 0;
-}
-
-export async function getAdminHash(email: string): Promise<string | null> {
-  const r = await sql()`select password_hash from admins where email = ${email} limit 1`;
-  return r.length ? String(r[0].password_hash) : null;
-}
-
-export async function setAdminHash(email: string, hash: string) {
-  await sql()`update admins set password_hash = ${hash} where email = ${email}`;
-}
-
-export async function failedLogins(subject: string, minutes: number) {
-  const r = await sql()`select count(*)::int as n from login_attempts
-    where subject = ${subject} and created_at > now() - make_interval(mins => ${minutes})`;
-  return Number(r[0].n);
-}
-
-export async function recordFailedLogin(subjects: string[]) {
-  for (const s of subjects) await sql()`insert into login_attempts (subject) values (${s})`;
-}
-
-export async function clearFailedLogins(subject: string) {
-  await sql()`delete from login_attempts where subject = ${subject}`;
-}
-
 /* ---------------- messages ---------------- */
 
 export async function recentMessages(key: string, minutes: number) {

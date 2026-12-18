@@ -14,7 +14,8 @@ import {
   Send,
   Ticket,
 } from "lucide-react";
-import { contact, voice, type Lang } from "@/data/data";
+import { voice, type Lang } from "@/data/data";
+import { luminode as contact } from "@/data/links";
 import { registerForEvent } from "@/app/actions/register";
 
 export type PublicEvent = {
@@ -120,7 +121,7 @@ function TicketCard({
   );
 }
 
-function EventCard({ lang, ev }: { lang: Lang; ev: PublicEvent }) {
+export function EventCard({ lang, ev }: { lang: Lang; ev: PublicEvent }) {
   const t = voice[lang];
   const c = copy[lang];
   const [state, action, pending] = useActionState<State, FormData>(registerForEvent, {});
