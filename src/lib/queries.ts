@@ -246,3 +246,113 @@ export async function setApplication(id: number, status: string, note: string) {
 export async function deleteApplication(id: number) {
   await sql()`delete from applications where id = ${id}`;
 }
+
+/* ---------------- events ---------------- */
+
+export type EventRow = {
+  id: number;
+  title_en: string;
+  title_ar: string;
+  text_en: string;
+  text_ar: string;
+  place_en: string;
+  place_ar: string;
+  starts_at: string | Date | null;
+  capacity: number | null;
+  published: boolean;
+  taken: number;
+};
+
+const eventSelect = `select e.id, e.title_en, e.title_ar, e.text_en, e.text_ar, e.place_en, e.place_ar,
+  e.starts_at, e.capacity, e.published,
+  (select count(*)::int from registrations r where r.event_id = e.id) as taken
+  from events e`;
+
+export async function listPublicEvents(): Promise<EventRow[]> {
+  const rows = await sql().query(`${eventSelect} where e.published
+    order by e.starts_at is null, e.starts_at asc limit 20`);
+  return rows as unknown as EventRow[];
+}
+
+export async function listEvents(): Promise<EventRow[]> {
+  const rows = await sql().query(`${eventSelect} order by e.starts_at desc nulls first, e.id desc`);
+  return rows as unknown as EventRow[];
+}
+
+export async function getEvent(id: number): Promise<EventRow | null> {
+  const rows = await sql().query(`${eventSelect} where e.id = $1`, [id]);
+  return (rows[0] as unknown as EventRow) ?? null;
+}
+
+export async function saveEvent(e: {
+  id?: number;
+  title_en: string;
+  title_ar: string;
+  text_en: string;
+  text_ar: string;
+  place_en: string;
+  place_ar: string;
+  starts_local: string | null; // "YYYY-MM-DDTHH:mm", Amman time
+  capacity: number | null;
+  published: boolean;
+}) {
+  const q = sql();
+  if (e.id) {
+    await q`update events set title_en = ${e.title_en}, title_ar = ${e.title_ar}, text_en = ${e.text_en},
+      text_ar = ${e.text_ar}, place_en = ${e.place_en}, place_ar = ${e.place_ar},
+      starts_at = (${e.starts_local}::text)::timestamp at time zone 'Asia/Amman',
+      capacity = ${e.capacity}, published = ${e.published} where id = ${e.id}`;
+    return e.id;
+  }
+  const r = await q`insert into events (title_en, title_ar, text_en, text_ar, place_en, place_ar, starts_at, capacity, published)
+    values (${e.title_en}, ${e.title_ar}, ${e.text_en}, ${e.text_ar}, ${e.place_en}, ${e.place_ar},
+      (${e.starts_local}::text)::timestamp at time zone 'Asia/Amman', ${e.capacity}, ${e.published})
+    returning id`;
+  return Number(r[0].id);
+}
+
+export async function deleteEvent(id: number) {
+  await sql()`delete from events where id = ${id}`;
+}
+
+/* ---------------- registrations ---------------- */
+
+export async function recentRegistrations(key: string, minutes: number) {
+  const r = await sql()`select count(*)::int as n from registrations
+    where ip = ${key} and created_at > now() - make_interval(mins => ${minutes})`;
+  return Number(r[0].n);
+}
+
+export async function insertRegistration(x: {
+  eventId: number;
+  name: string;
+  email: string;
+  phone: string;
+  key: string;
+}): Promise<"ok" | "closed" | "full"> {
+  const q = sql();
+  // one statement, so two people can't take the last seat together
+  const added = await q`insert into registrations (event_id, name, email, phone, ip)
+    select e.id, ${x.name}, ${x.email}, ${x.phone}, ${x.key} from events e
+    where e.id = ${x.eventId} and e.published
+      and (e.starts_at is null or e.starts_at > now())
+      and (e.capacity is null or (select count(*) from registrations r where r.event_id = e.id) < e.capacity)
+    on conflict (event_id, email) do nothing returning id`;
+  if (added.length) return "ok";
+
+  const dup = await q`select 1 from registrations where event_id = ${x.eventId} and email = ${x.email}`;
+  if (dup.length) return "ok"; // already registered
+
+  const ev = await q`select 1 from events where id = ${x.eventId} and published
+    and (starts_at is null or starts_at > now())`;
+  return ev.length ? "full" : "closed";
+}
+
+export async function listRegistrations(eventId: number): Promise<Row[]> {
+  return await sql()`select id, name, email, phone, created_at from registrations
+    where event_id = ${eventId} order by created_at desc`;
+}
+
+export async function deleteRegistration(id: number) {
+  await sql()`delete from registrations where id = ${id}`;
+}
