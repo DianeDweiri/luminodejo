@@ -1,3 +1,5 @@
+import { sql } from "@/lib/db";
+type Row = Record<string, unknown>;
 
 /* ---------------- crew ---------------- */
 
@@ -132,4 +134,115 @@ export async function seedCrew(
       values (${c.name_en}, ${c.name_ar}, ${c.role_en}, ${c.role_ar}, ${c.bio_en}, ${c.bio_ar},
         ${c.image_path}, ${c.position})`;
   }
+}
+
+/* ---------------- admins and login throttle ---------------- */
+
+export async function adminExists(email: string) {
+  const r = await sql()`select 1 from admins where email = ${email} limit 1`;
+  return r.length > 0;
+}
+
+export async function getAdminHash(email: string): Promise<string | null> {
+  const r = await sql()`select password_hash from admins where email = ${email} limit 1`;
+  return r.length ? String(r[0].password_hash) : null;
+}
+
+export async function setAdminHash(email: string, hash: string) {
+  await sql()`update admins set password_hash = ${hash} where email = ${email}`;
+}
+
+export async function failedLogins(subject: string, minutes: number) {
+  const r = await sql()`select count(*)::int as n from login_attempts
+    where subject = ${subject} and created_at > now() - make_interval(mins => ${minutes})`;
+  return Number(r[0].n);
+}
+
+export async function recordFailedLogin(subjects: string[]) {
+  for (const s of subjects) await sql()`insert into login_attempts (subject) values (${s})`;
+}
+
+export async function clearFailedLogins(subject: string) {
+  await sql()`delete from login_attempts where subject = ${subject}`;
+}
+
+/* ---------------- admins and login throttle ---------------- */
+
+export async function adminExists(email: string) {
+  const r = await sql()`select 1 from admins where email = ${email} limit 1`;
+  return r.length > 0;
+}
+
+export async function getAdminHash(email: string): Promise<string | null> {
+  const r = await sql()`select password_hash from admins where email = ${email} limit 1`;
+  return r.length ? String(r[0].password_hash) : null;
+}
+
+export async function setAdminHash(email: string, hash: string) {
+  await sql()`update admins set password_hash = ${hash} where email = ${email}`;
+}
+
+export async function failedLogins(subject: string, minutes: number) {
+  const r = await sql()`select count(*)::int as n from login_attempts
+    where subject = ${subject} and created_at > now() - make_interval(mins => ${minutes})`;
+  return Number(r[0].n);
+}
+
+export async function recordFailedLogin(subjects: string[]) {
+  for (const s of subjects) await sql()`insert into login_attempts (subject) values (${s})`;
+}
+
+export async function clearFailedLogins(subject: string) {
+  await sql()`delete from login_attempts where subject = ${subject}`;
+}
+
+/* ---------------- messages ---------------- */
+
+export async function recentMessages(key: string, minutes: number) {
+  const r = await sql()`select count(*)::int as n from messages
+    where ip = ${key} and created_at > now() - make_interval(mins => ${minutes})`;
+  return Number(r[0].n);
+}
+
+export async function insertMessage(m: { name: string; email: string; message: string; key: string }) {
+  await sql()`insert into messages (name, email, message, ip) values (${m.name}, ${m.email}, ${m.message}, ${m.key})`;
+}
+
+export async function listMessages(): Promise<Row[]> {
+  return await sql()`select id, name, email, message, is_read, created_at from messages order by created_at desc limit 300`;
+}
+
+export async function setMessageRead(id: number, read: boolean) {
+  await sql()`update messages set is_read = ${read} where id = ${id}`;
+}
+
+export async function deleteMessage(id: number) {
+  await sql()`delete from messages where id = ${id}`;
+}
+
+/* ---------------- applications ---------------- */
+
+export const APP_STATUSES = ["new", "reviewing", "accepted", "declined"] as const;
+
+export async function recentApplications(key: string, minutes: number) {
+  const r = await sql()`select count(*)::int as n from applications
+    where ip = ${key} and created_at > now() - make_interval(mins => ${minutes})`;
+  return Number(r[0].n);
+}
+
+export async function insertApplication(a: { role: string; name: string; email: string; phone: string; why: string; key: string }) {
+  await sql()`insert into applications (role, name, email, phone, why, ip)
+    values (${a.role}, ${a.name}, ${a.email}, ${a.phone}, ${a.why}, ${a.key})`;
+}
+
+export async function listApplications(): Promise<Row[]> {
+  return await sql()`select id, role, name, email, phone, why, status, note, created_at from applications order by created_at desc limit 300`;
+}
+
+export async function setApplication(id: number, status: string, note: string) {
+  await sql()`update applications set status = ${status}, note = ${note} where id = ${id}`;
+}
+
+export async function deleteApplication(id: number) {
+  await sql()`delete from applications where id = ${id}`;
 }
