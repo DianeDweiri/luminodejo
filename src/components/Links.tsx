@@ -86,6 +86,8 @@ export default function Links({ lang }: { lang: Lang }) {
   const her: Item[] = [
     { icon: Briefcase, label: "LinkedIn", sub: "Layan Alabbadi", href: layan.linkedin },
     { icon: Camera, label: "Instagram", sub: "@_.lleyana", href: layan.instagram },
+    { icon: Code2, label: "GitHub", sub: "@leyana-alabbadi", href: layan.github },
+    { icon: Phone, label: c.phone, sub: layan.phone, href: `tel:${layan.phoneTel}`, external: false },
   ];
 
   const groups = [
