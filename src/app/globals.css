@@ -135,3 +135,22 @@ body { padding-bottom: 5.5rem; }
   @keyframes lum-blink { 50% { opacity: 0.4; } }
   @keyframes lum-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 }
+
+/* ---- 404 page ---- */
+.lum404-moon { translate: 26% -4%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lum404-moon { animation: lum404-moon 8s ease-in-out infinite alternate; }
+  .lum404-corona { animation: lum404-spin 70s linear infinite; }
+  .lum404-star { animation: lum404-twinkle 3.2s ease-in-out infinite; }
+  .lum404-comet { animation: lum404-comet 7s ease-in infinite; }
+
+  @keyframes lum404-moon { from { translate: 44% -8%; } to { translate: 10% 2%; } }
+  @keyframes lum404-spin { to { rotate: 360deg; } }
+  @keyframes lum404-twinkle { 50% { opacity: 0.2; scale: 0.7; } }
+  @keyframes lum404-comet {
+    0% { translate: 0 0; opacity: 0; }
+    8% { opacity: 1; }
+    55%, 100% { translate: 1000px 364px; opacity: 0; }
+  }
+}

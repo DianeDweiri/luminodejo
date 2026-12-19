@@ -13,10 +13,12 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PageNav from "@/components/PageNav";
 import More from "@/components/More";
 import Contact from "@/components/Contact";
-import type { Lang } from "@/data/data";
+import { notFound } from "next/navigation";
+import { languages, type Lang } from "@/data/data";
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
+  if (!languages.includes(lang as Lang)) notFound();
   return (
     <>
       <Cover lang={lang as Lang} />

@@ -14,6 +14,8 @@ const fonts = [bangers, marker, poppins, lalezar, cairo].map((f) => f.variable).
 
 export const metadata = { title: "Luminode: Issue #1" };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return languages.map((lang) => ({ lang }));
 }
