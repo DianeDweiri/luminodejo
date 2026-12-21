@@ -12,6 +12,7 @@ import {
   requireAdmin,
 } from "@/lib/auth";
 import * as db from "@/lib/queries";
+import { builtInProjects, iconKeys } from "@/data/projects";
 import { extra, voice } from "@/data/data";
 
 const text = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -262,4 +263,84 @@ export async function importCrew() {
   await db.seedCrew(list);
   revalidatePath("/admin/crew");
   redirect("/admin/crew?notice=saved");
+}
+
+/* ---------------- projects ---------------- */
+
+// only http(s) links are allowed
+function cleanUrl(input: string) {
+  if (!input) return "";
+  const withProto = /^https?:\/\//i.test(input) ? input : `https://${input}`;
+  try {
+    const u = new URL(withProto);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+export async function saveProject(formData: FormData) {
+  await requireAdmin();
+
+  const title_en = text(formData, "title_en", 120);
+  if (!title_en) redirect("/admin/projects?notice=name");
+
+  const iconRaw = text(formData, "icon", 20);
+  const icon = (iconKeys as readonly string[]).includes(iconRaw) ? iconRaw : "rocket";
+
+  let notice = "";
+  try {
+    const id = await db.saveProject({
+      id: Number(formData.get("id")) || undefined,
+      icon,
+      title_en,
+      title_ar: text(formData, "title_ar", 120),
+      text_en: text(formData, "text_en", 600),
+      text_ar: text(formData, "text_ar", 600),
+      tag_en: text(formData, "tag_en", 40),
+      tag_ar: text(formData, "tag_ar", 40),
+      button_en: text(formData, "button_en", 40),
+      button_ar: text(formData, "button_ar", 40),
+      url_en: cleanUrl(text(formData, "url_en", 300)),
+      url_ar: cleanUrl(text(formData, "url_ar", 300)),
+      position: Number(formData.get("position")) || 0,
+      published: formData.get("published") === "on",
+    });
+
+    if (formData.get("remove_image") === "1") await db.clearProjectImage(id);
+
+    const file = formData.get("image");
+    if (file instanceof File && file.size > 0) {
+      if (file.size > MAX_PHOTO) {
+        notice = "too-big";
+      } else {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const type = photoType(bytes);
+        if (!type) notice = "bad-type";
+        else await db.setProjectImage(id, Buffer.from(bytes).toString("base64"), type);
+      }
+    }
+  } catch (e) {
+    console.error("saveProject failed:", e);
+    notice = "failed";
+  }
+
+  revalidatePath("/admin/projects");
+  redirect(notice ? `/admin/projects?notice=${notice}` : "/admin/projects?notice=saved");
+}
+
+export async function removeProject(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (id) await db.deleteProject(id);
+  revalidatePath("/admin/projects");
+  redirect("/admin/projects?notice=saved");
+}
+
+// copies the built-in list (only into an empty table)
+export async function importProjects() {
+  await requireAdmin();
+  await db.seedProjects(builtInProjects().map((p, i) => ({ ...p, position: i + 1 })));
+  revalidatePath("/admin/projects");
+  redirect("/admin/projects?notice=saved");
 }

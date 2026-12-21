@@ -326,3 +326,175 @@ export async function listRegistrations(eventId: number): Promise<Row[]> {
 export async function deleteRegistration(id: number) {
   await sql()`delete from registrations where id = ${id}`;
 }
+
+/* ---------------- projects (experiments, communities, labs) ---------------- */
+
+export type ProjectRow = {
+  id: number;
+  icon: string;
+  title_en: string;
+  title_ar: string;
+  text_en: string;
+  text_ar: string;
+  tag_en: string;
+  tag_ar: string;
+  button_en: string;
+  button_ar: string;
+  url_en: string;
+  url_ar: string;
+  position: number;
+  published: boolean;
+  uploaded: boolean; // has an uploaded image
+  v: number; // image version, for cache busting
+};
+
+const toProject = (r: Row): ProjectRow => ({
+  id: Number(r.id),
+  icon: String(r.icon),
+  title_en: String(r.title_en),
+  title_ar: String(r.title_ar),
+  text_en: String(r.text_en),
+  text_ar: String(r.text_ar),
+  tag_en: String(r.tag_en),
+  tag_ar: String(r.tag_ar),
+  button_en: String(r.button_en),
+  button_ar: String(r.button_ar),
+  url_en: String(r.url_en),
+  url_ar: String(r.url_ar),
+  position: Number(r.position),
+  published: Boolean(r.published),
+  uploaded: Boolean(r.has_photo),
+  v: Number(r.photo_v ?? 0),
+});
+
+export async function listProjects() {
+  const rows = await sql()`select id, icon, title_en, title_ar, text_en, text_ar, tag_en, tag_ar,
+    button_en, button_ar, url_en, url_ar, photo_v, position, published,
+    (photo_data is not null) as has_photo
+    from projects order by position asc, id asc`;
+  return rows.map(toProject);
+}
+
+// total = every row (even hidden ones); rows = only what visitors may see
+export async function listPublicProjects(): Promise<{ total: number; rows: ProjectRow[] } | null> {
+  try {
+    const q = sql();
+    const [count, rows] = await Promise.all([
+      q`select count(*)::int as n from projects`,
+      q`select id, icon, title_en, title_ar, text_en, text_ar, tag_en, tag_ar,
+          button_en, button_ar, url_en, url_ar, photo_v, position, published,
+          (photo_data is not null) as has_photo
+        from projects where published order by position asc, id asc`,
+    ]);
+    return { total: Number(count[0].n), rows: rows.map(toProject) };
+  } catch (e) {
+    console.error("listPublicProjects failed:", e);
+    return null;
+  }
+}
+
+export async function getProjectImage(id: number, includeHidden: boolean) {
+  const rows = await sql()`select photo_data, photo_type from projects
+    where id = ${id} and photo_data is not null and (published or ${includeHidden}::boolean)`;
+  return rows[0] ? { data: String(rows[0].photo_data), type: String(rows[0].photo_type) } : null;
+}
+
+export async function saveProject(p: {
+  id?: number;
+  icon: string;
+  title_en: string;
+  title_ar: string;
+  text_en: string;
+  text_ar: string;
+  tag_en: string;
+  tag_ar: string;
+  button_en: string;
+  button_ar: string;
+  url_en: string;
+  url_ar: string;
+  position: number;
+  published: boolean;
+}): Promise<number> {
+  const q = sql();
+  if (p.id) {
+    await q`update projects set icon = ${p.icon},
+      title_en = ${p.title_en}, title_ar = ${p.title_ar},
+      text_en = ${p.text_en}, text_ar = ${p.text_ar},
+      tag_en = ${p.tag_en}, tag_ar = ${p.tag_ar},
+      button_en = ${p.button_en}, button_ar = ${p.button_ar},
+      url_en = ${p.url_en}, url_ar = ${p.url_ar},
+      position = ${p.position}, published = ${p.published}
+      where id = ${p.id}`;
+    return p.id;
+  }
+  const rows = await q`insert into projects
+    (icon, title_en, title_ar, text_en, text_ar, tag_en, tag_ar, button_en, button_ar,
+     url_en, url_ar, position, published)
+    values (${p.icon}, ${p.title_en}, ${p.title_ar}, ${p.text_en}, ${p.text_ar},
+      ${p.tag_en}, ${p.tag_ar}, ${p.button_en}, ${p.button_ar},
+      ${p.url_en}, ${p.url_ar}, ${p.position}, ${p.published})
+    returning id`;
+  return Number(rows[0].id);
+}
+
+export async function setProjectImage(id: number, data: string, type: string) {
+  await sql()`update projects set photo_data = ${data}, photo_type = ${type},
+    photo_v = photo_v + 1 where id = ${id}`;
+}
+
+export async function clearProjectImage(id: number) {
+  await sql()`update projects set photo_data = null, photo_type = '',
+    photo_v = photo_v + 1 where id = ${id}`;
+}
+
+export async function deleteProject(id: number) {
+  await sql()`delete from projects where id = ${id}`;
+}
+
+// only fills an EMPTY table, so it can never overwrite your edits
+export async function seedProjects(
+  list: {
+    icon: string;
+    title_en: string;
+    title_ar: string;
+    text_en: string;
+    text_ar: string;
+    tag_en: string;
+    tag_ar: string;
+    button_en: string;
+    button_ar: string;
+    url_en: string;
+    url_ar: string;
+    position: number;
+  }[]
+) {
+  const q = sql();
+  const rows = await q`select count(*)::int as n from projects`;
+  if (Number(rows[0].n) > 0) return;
+  for (const p of list) {
+    await q`insert into projects
+      (icon, title_en, title_ar, text_en, text_ar, tag_en, tag_ar, button_en, button_ar,
+       url_en, url_ar, position)
+      values (${p.icon}, ${p.title_en}, ${p.title_ar}, ${p.text_en}, ${p.text_ar},
+        ${p.tag_en}, ${p.tag_ar}, ${p.button_en}, ${p.button_ar},
+        ${p.url_en}, ${p.url_ar}, ${p.position})`;
+  }
+}
+
+/* ---------------- dashboard ---------------- */
+
+export async function dashboardCounts() {
+  const rows = await sql()`select
+    (select count(*)::int from applications where status = 'new') as new_apps,
+    (select count(*)::int from messages where not is_read) as unread,
+    (select count(*)::int from events
+       where published and (starts_at is null or starts_at > now())) as upcoming,
+    (select count(*)::int from registrations) as regs`;
+  const r = rows[0];
+  return {
+    newApps: Number(r.new_apps),
+    unread: Number(r.unread),
+    upcoming: Number(r.upcoming),
+    regs: Number(r.regs),
+  };
+}

@@ -1,10 +1,9 @@
 import Cover from "@/components/Cover";
 import BoomPop from "@/components/BoomPop";
 import Origin from "@/components/Origin";
-import Chapters from "@/components/Chapters";
 import Ticker from "@/components/Ticker";
 import Caption from "@/components/Caption";
-import Simulations from "@/components/Simulations";
+import Projects from "@/components/Projects";
 import Stats from "@/components/Stats";
 import Events from "@/components/Events";
 import Links from "@/components/Links";
@@ -23,10 +22,9 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
     <>
       <Cover lang={lang as Lang} />
       <Origin lang={lang as Lang} />
-      <Chapters lang={lang as Lang} />
       <Ticker lang={lang as Lang} />
       <Caption lang={lang as Lang} en="MEANWHILE, IN THE LAB..." ar="في هذه الأثناء، في المختبر..." />
-      <Simulations lang={lang as Lang} />
+      <Projects lang={lang as Lang} />
       <Stats lang={lang as Lang} />
       <Caption lang={lang as Lang} en="AND NOW, THE NEXT MISSION..." ar="وتبدأ المهمة التالية..." />
       <Events lang={lang as Lang} />

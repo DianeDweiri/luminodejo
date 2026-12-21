@@ -1,6 +1,6 @@
 export const luminode = {
   website: "https://luminodejo.com/",
-  labs: "https://luminodelabs.space/en",
+  labs: "https://luminodelabs.space",
   instagram: "https://www.instagram.com/luminodejo",
   linkedin: "https://www.linkedin.com/in/luminodejo-%E2%80%8C-674132399",
   email: "luminodejo@gmail.com",

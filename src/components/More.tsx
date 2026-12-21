@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { connection } from "next/server";
-import { ExternalLink, User } from "lucide-react";
+import { User } from "lucide-react";
 import { extra, voice } from "@/data/data";
 import type { Lang } from "@/data/data";
 import { listPublicCrew } from "@/lib/queries";
@@ -82,19 +82,6 @@ export default async function More({ lang }: { lang: Lang }) {
           </ul>
         </section>
       )}
-
-      <section className={wrap}>
-        <h2 className={heading}>{t.questTitle}</h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {t.quests.map((q) => (
-            <article key={q.title} className="panel flex flex-col items-start gap-3 p-6">
-              <h3 className="font-display text-3xl text-brand">{q.title}</h3>
-              <p>{q.text}</p>
-              <a href={q.url} target="_blank" rel="noreferrer" className="btn mt-auto">{q.button} <ExternalLink size={18} aria-hidden /></a>
-            </article>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

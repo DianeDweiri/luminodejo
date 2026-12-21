@@ -11,7 +11,7 @@ const COVER_IDS = ["top", "hero", "cover", "home"];
 const names: Record<string, { en: string; ar: string }> = {
   cover: { en: "Cover", ar: "الغلاف" },
   origin: { en: "Origin", ar: "البداية" },
-  simulations: { en: "Chapters", ar: "الفصول" },
+  projects: { en: "Projects", ar: "المشاريع" },
   events: { en: "Events", ar: "الفعاليات" },
   links: { en: "Links", ar: "الروابط" },
   contact: { en: "Contact", ar: "تواصل" },
