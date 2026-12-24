@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
   <url>
-    <loc>https://luminodejo.com/</loc>
+    <loc>https://luminodejo.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luminodejo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://luminodejo.com/ar"/>
   </url>
+
+  <url>
+    <loc>https://luminodejo.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luminodejo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://luminodejo.com/ar"/>
+  </url>
+
+  <url>
+    <loc>https://luminodejo.com/en/join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luminodejo.com/en/join"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://luminodejo.com/ar/join"/>
+  </url>
+
+  <url>
+    <loc>https://luminodejo.com/ar/join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luminodejo.com/en/join"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://luminodejo.com/ar/join"/>
+  </url>
+
 </urlset>
