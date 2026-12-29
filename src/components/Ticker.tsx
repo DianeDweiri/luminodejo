@@ -2,8 +2,8 @@ import { Star } from "lucide-react";
 import type { Lang } from "@/data/data";
 
 const words = {
-  en: ["WHOOSH", "ECLIPSE", "BOOM", "STAR SWAP", "ZOOM", "MOON MODE", "POW", "SPACE LAB"],
-  ar: ["ووش", "كسوف", "بوم", "تبديل النجوم", "زووم", "خسوف", "باو", "مختبر الفضاء"],
+  en: ["MODELS", "POW!", "AGENTS", "BOOM!", "HUMANS FIRST", "ZOOM!", "SCIENCE", "WHAM!"],
+  ar: ["نماذج", "باو!", "وكلاء", "بوم!", "الإنسان أولاً", "زووم!", "علم", "واو!"],
 };
 
 export default function Ticker({ lang }: { lang: Lang }) {

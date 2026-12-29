@@ -1,15 +1,16 @@
-import { extra } from "@/data/data";
-
 export const iconKeys = [
-  "sun",
-  "sparkles",
-  "moon",
-  "orbit",
+  "bot",
+  "brain",
+  "shield",
   "users",
   "flask",
+  "sparkles",
   "rocket",
-  "telescope",
   "globe",
+  "sun",
+  "moon",
+  "orbit",
+  "telescope",
 ] as const;
 export type IconKey = (typeof iconKeys)[number];
 
@@ -27,77 +28,50 @@ export type SeedProject = {
   url_ar: string;
 };
 
-const LABS = "https://luminodelabs.space";
-// Lab 02 (external physics laboratory): the address the Labs site itself links to
-const LAB2 = "https://luminodelabs.abbasyemen2.workers.dev/";
-
-function experiment(
-  slug: string,
-  icon: IconKey,
-  en: { t: string; d: string },
-  ar: { t: string; d: string }
-): SeedProject {
-  return {
-    icon,
-    title_en: en.t,
-    title_ar: ar.t,
-    text_en: en.d,
-    text_ar: ar.d,
-    tag_en: "Experiment",
-    tag_ar: "تجربة",
-    button_en: "Start experiment",
-    button_ar: "ابدأ التجربة",
-    url_en: `${LABS}/en/experiments/${slug}`,
-    url_ar: `${LABS}/ar/experiments/${slug}`,
-  };
-}
-
-const experiments: SeedProject[] = [
-  experiment(
-    "eclipse",
-    "sun",
-    { t: "Eclipse Simulator", d: "Drag the Moon's orbit and watch eclipses form in real time." },
-    { t: "محاكي الكسوف", d: "حرّك مدار القمر وشاهد الكسوف يتشكل لحظة بلحظة." }
-  ),
-  experiment(
-    "star-swap",
-    "sparkles",
-    { t: "Star Swap", d: "Replace the Sun with a black hole or a neutron star and watch the effect." },
-    { t: "تبديل النجوم", d: "استبدل الشمس بثقب أسود أو نجم نيوتروني وشاهد التأثير." }
-  ),
-  // the Labs site uses "black-hole" for the lunar eclipse and "exoplanet" for the space object builder
-  experiment(
-    "black-hole",
-    "moon",
-    { t: "Lunar Eclipse", d: "See how a lunar eclipse happens in different conditions." },
-    { t: "خسوف القمر", d: "شاهد كيف يحدث خسوف القمر في ظروف مختلفة." }
-  ),
-  experiment(
-    "exoplanet",
-    "orbit",
-    { t: "Build a Space Object", d: "Discover how different space objects are created." },
-    { t: "ابنِ جرماً فضائياً", d: "اكتشف كيف تتشكل الأجرام الفضائية المختلفة." }
-  ),
-];
-
-// experiments + the "side quests" already written in data.ts
+// used until you import the projects in the admin (or if the database is down)
 export function builtInProjects(): SeedProject[] {
-  const quests = extra.en.quests.map((en, i): SeedProject => {
-    const ar = extra.ar.quests[i] ?? en;
-    const lab = /luminodelabs\.space/.test(en.url);
-    return {
-      icon: lab ? "flask" : "users",
-      title_en: en.title,
-      title_ar: ar.title,
-      text_en: en.text,
-      text_ar: ar.text,
-      tag_en: lab ? "Lab 02" : "Community",
-      tag_ar: lab ? "المختبر 2" : "المجتمع",
-      button_en: en.button,
-      button_ar: ar.button,
-      url_en: lab ? LAB2 : en.url,
-      url_ar: lab ? LAB2 : ar.url,
-    };
-  });
-  return [...experiments, ...quests];
+  return [
+    {
+      icon: "bot",
+      title_en: "Mueen",
+      title_ar: "معين",
+      text_en:
+        "A silent-report AI agent for emergencies. It works from any browser, asks at most one question, and prepares a full file for a human operator. Nothing is sent without the operator's approval.",
+      text_ar:
+        "وكيل ذكي للبلاغ الصامت في حالات الطوارئ. يعمل من أي متصفح، ويسأل سؤالاً واحداً كحد أقصى، ويجهّز ملفاً كاملاً للمشغّل البشري. لا يُرسل أي تنبيه قبل موافقة المشغّل.",
+      tag_en: "AI agent",
+      tag_ar: "وكيل ذكي",
+      button_en: "Open Mueen",
+      button_ar: "افتح معين",
+      url_en: "https://mueen.luminodejo.com/",
+      url_ar: "https://mueen.luminodejo.com/",
+    },
+    {
+      icon: "users",
+      title_en: "Orion",
+      title_ar: "أوريون",
+      text_en: "A social platform for science: share discoveries, follow experiments and learn together.",
+      text_ar: "منصة اجتماعية للعلم: شارك اكتشافاتك، تابع التجارب، وتعلّموا معاً.",
+      tag_en: "Community",
+      tag_ar: "المجتمع",
+      button_en: "Visit Orion",
+      button_ar: "زيارة أوريون",
+      url_en: "https://orion-s.space/",
+      url_ar: "https://orion-s.space/",
+    },
+    {
+      icon: "flask",
+      title_en: "Luminode Labs",
+      title_ar: "مختبرات لومينود",
+      text_en:
+        "Interactive experiments that make science something you can try yourself, plus a physics laboratory of twelve hands-on experiments.",
+      text_ar: "تجارب تفاعلية تجعل العلم شيئاً تجرّبه بنفسك، مع مختبر فيزياء من اثنتي عشرة تجربة عملية.",
+      tag_en: "Interactive science",
+      tag_ar: "علم تفاعلي",
+      button_en: "Open the Labs",
+      button_ar: "افتح المختبرات",
+      url_en: "https://luminodelabs.space/en",
+      url_ar: "https://luminodelabs.space/en",
+    },
+  ];
 }

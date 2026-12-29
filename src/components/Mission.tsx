@@ -4,16 +4,16 @@ import type { Lang } from "@/data/data";
 
 const copy = {
   en: {
-    title: "Come play with the sky",
-    text: "Join the crew, pick an event, or send us your idea.",
+    title: "Come build with us",
+    text: "AI beside people, never instead of them. Join the crew, pick an event, or send us your idea.",
     join: "Join the crew",
     events: "See events",
     write: "Write to us",
     sfx: "POW!",
   },
   ar: {
-    title: "تعال والعب مع السماء",
-    text: "انضم إلى الفريق، أو اختر فعالية، أو أرسل لنا فكرتك.",
+    title: "تعال وابنِ معنا",
+    text: "ذكاء اصطناعي بجانب الإنسان، لا مكانه. انضم إلى الفريق، أو اختر فعالية، أو أرسل لنا فكرتك.",
     join: "انضم إلى الفريق",
     events: "الفعاليات",
     write: "راسلنا",

@@ -1,6 +1,9 @@
 import { connection } from "next/server";
 import {
   ArrowUpRight,
+  Bot,
+  Brain,
+  ShieldCheck,
   FlaskConical,
   Globe,
   Moon,
@@ -26,6 +29,9 @@ const icons: Record<IconKey, LucideIcon> = {
   rocket: Rocket,
   telescope: Telescope,
   globe: Globe,
+  bot: Bot,
+  brain: Brain,
+  shield: ShieldCheck,
 };
 
 const copy = {

@@ -45,9 +45,9 @@ export const roles: Role[] = [
     icon: "laptop",
     en: {
       title: "Programming",
-      blurb: "You build the website, the simulations and the tools behind them.",
+      blurb: "You build the website, the AI agents and the tools behind them.",
       does: [
-        "Build and fix features on the website and simulations",
+        "Build and fix features on the website and our tools",
         "Write clean code and review each other's work",
         "Work in Git: branches, pull requests, small steps",
       ],
@@ -59,9 +59,9 @@ export const roles: Role[] = [
     },
     ar: {
       title: "البرمجة",
-      blurb: "أنت من يبني الموقع والمحاكيات والأدوات التي تقف خلفها.",
+      blurb: "أنت من يبني الموقع والوكلاء الأذكياء والأدوات التي تقف خلفها.",
       does: [
-        "بناء ميزات الموقع والمحاكيات وإصلاحها",
+        "بناء ميزات الموقع والأدوات وإصلاحها",
         "كتابة شيفرة نظيفة ومراجعة أعمال بعضنا",
         "العمل مع Git: فروع وطلبات دمج وخطوات صغيرة",
       ],
@@ -77,7 +77,7 @@ export const roles: Role[] = [
     icon: "brain",
     en: {
       title: "AI & Computer Science",
-      blurb: "You bring intelligence to the platform: models, data and smart tools for learners.",
+      blurb: "You build the intelligence: models, agents and smart tools that help people.",
       does: [
         "Prototype AI features, from chatbots to data tools",
         "Clean data, train and test models, document results",
@@ -91,7 +91,7 @@ export const roles: Role[] = [
     },
     ar: {
       title: "الذكاء الاصطناعي وعلوم الحاسوب",
-      blurb: "أنت من يضيف الذكاء إلى المنصة: نماذج وبيانات وأدوات ذكية للمتعلمين.",
+      blurb: "أنت من يبني الذكاء: نماذج ووكلاء وأدوات ذكية تساعد الناس.",
       does: [
         "بناء نماذج أولية لميزات ذكية، من المحادثة إلى أدوات البيانات",
         "تنظيف البيانات وتدريب النماذج واختبارها وتوثيق النتائج",
@@ -175,7 +175,7 @@ export const roles: Role[] = [
       title: "Science & Content",
       blurb: "You make sure what we show is correct, and that people understand it.",
       does: [
-        "Check physics and astronomy before it goes live",
+        "Check the science before it goes live",
         "Write explainers, captions and short articles",
         "Turn hard ideas into simple stories",
       ],
@@ -189,7 +189,7 @@ export const roles: Role[] = [
       title: "العلوم والمحتوى",
       blurb: "أنت من يضمن صحة ما نعرضه، وأن يفهمه الناس.",
       does: [
-        "التدقيق في الفيزياء والفلك قبل النشر",
+        "التدقيق في العلم قبل النشر",
         "كتابة الشروحات والتعليقات والمقالات القصيرة",
         "تحويل الأفكار الصعبة إلى قصص بسيطة",
       ],
@@ -209,7 +209,7 @@ export const joinCopy = {
       kicker: "NOW RECRUITING",
       title1: "JOIN",
       title2: "LUMINODE",
-      sub: "We turn the universe into something you can touch. Come build it with us.",
+      sub: "We build AI that works beside people, never instead of them. Come build it with us.",
       teams: "See the teams",
       apply: "Apply now",
       burst: "JOIN US!",
@@ -218,7 +218,7 @@ export const joinCopy = {
       kicker: "WHY US",
       title: "Why join us?",
       items: [
-        { t: "Build things people use", d: "Our simulations are live and real people play with them. Your work ships, it does not sit in a folder." },
+        { t: "Build things people use", d: "Our tools and agents are live and real people use them. Your work ships, it does not sit in a folder." },
         { t: "Learn by doing", d: "Work next to students and builders in AI, code, design and science. Ask, try, break things, fix them." },
         { t: "A team that shows up", d: "No lone heroes here. We plan together, help each other and celebrate the wins." },
         { t: "Your name on your work", d: "Everything you make is credited to you, and it becomes proof for your portfolio." },
@@ -227,8 +227,8 @@ export const joinCopy = {
     aim: {
       kicker: "OUR AIM",
       title: "What we aim for",
-      text: "We want to put the sky in everyone's hands. That means making astrophysics playable, building our tools in Arabic and English, and growing a team strong enough to carry Luminode from Jordan as far as it can go.",
-      chips: ["Make science playable", "Build in two languages", "Grow a team that lasts"],
+      text: "We build AI models and agents that solve real problems, and we use them to serve science. Our rule is simple: AI works beside people and never instead of them. We build in Arabic and English, and we are growing a team strong enough to carry Luminode from Jordan as far as it can go.",
+      chips: ["AI beside people", "Build in two languages", "Grow a team that lasts"],
     },
     roles: {
       kicker: "THE TEAMS",
@@ -302,7 +302,7 @@ export const joinCopy = {
       kicker: "باب التسجيل مفتوح",
       title1: "انضم إلى",
       title2: "لومينود",
-      sub: "نحوّل الكون إلى شيء تستطيع لمسه. تعال وابنِه معنا.",
+      sub: "نبني ذكاءً اصطناعياً بجانب الإنسان، لا مكانه. تعال وابنِه معنا.",
       teams: "اكتشف الفرق",
       apply: "قدّم الآن",
       burst: "انضم إلينا!",
@@ -311,7 +311,7 @@ export const joinCopy = {
       kicker: "لماذا نحن",
       title: "لماذا تنضم إلينا؟",
       items: [
-        { t: "ابنِ ما يستخدمه الناس", d: "محاكياتنا تعمل فعلاً ويلعب بها أناس حقيقيون. عملك يصل إلى الناس ولا يبقى في مجلد." },
+        { t: "ابنِ ما يستخدمه الناس", d: "أدواتنا ووكلاؤنا تعمل فعلاً ويستخدمها أناس حقيقيون. عملك يصل إلى الناس ولا يبقى في مجلد." },
         { t: "تعلّم بالتجربة", d: "اعمل بجانب طلاب ومطوّرين في الذكاء الاصطناعي والبرمجة والتصميم والعلوم. اسأل، جرّب، أخطئ، ثم أصلح." },
         { t: "فريق يحضر دائماً", d: "لا بطل وحيداً هنا. نخطط معاً، ونساعد بعضنا، ونحتفل بالإنجازات." },
         { t: "اسمك على عملك", d: "كل ما تصنعه يُنسب إليك، ويصبح دليلاً في ملف أعمالك." },
@@ -320,8 +320,8 @@ export const joinCopy = {
     aim: {
       kicker: "هدفنا",
       title: "ما نطمح إليه",
-      text: "نريد أن نضع السماء بين يدي الجميع. أي أن نجعل الفيزياء الفلكية قابلة للّعب، وأن نبني أدواتنا بالعربية والإنجليزية، وأن ننمّي فريقاً قوياً يحمل لومينود من الأردن إلى أبعد ما يستطيع.",
-      chips: ["اجعل العلم قابلاً للّعب", "ابنِ بلغتين", "كوّن فريقاً يدوم"],
+      text: "نبني نماذج ووكلاء ذكاء اصطناعي تحل مشاكل حقيقية، ونسخّرها لخدمة العلم. قاعدتنا بسيطة: الذكاء الاصطناعي يعمل بجانب الإنسان ولا يحلّ مكانه. نبني بالعربية والإنجليزية، وننمّي فريقاً قوياً يحمل لومينود من الأردن إلى أبعد ما يستطيع.",
+      chips: ["ذكاء بجانب الإنسان", "ابنِ بلغتين", "كوّن فريقاً يدوم"],
     },
     roles: {
       kicker: "الفرق",
