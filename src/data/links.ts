@@ -21,4 +21,5 @@ export const layan = {
   github: "https://github.com/leyana-alabbadi",
   phone: "0787050728",
   phoneTel: "+962787050728",
+  email: "layanalabbadi34@gmail.com",
 };
